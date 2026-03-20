@@ -1,0 +1,23 @@
+<h1 class="mb-4">Care Guides</h1>
+
+<table class="table table-bordered">
+  <thead>
+    <tr>
+      <th>Plant</th>
+      <th>Watering</th>
+      <th>Sunlight</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <% @care_guides.each do |guide| %>
+      <tr>
+        <td>
+          <%= link_to guide.plant.name, plant_path(guide.plant) %>
+        </td>
+        <td><%= guide.watering %></td>
+        <td><%= guide.sunlight %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

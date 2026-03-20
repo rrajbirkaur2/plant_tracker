@@ -1,0 +1,16 @@
+<div class="container mt-4">
+  <h1>🌿 Plant Categories</h1>
+
+  <div class="row">
+    <% @categories.each do |category| %>
+      <div class="col-md-4">
+        <div class="card p-3 mb-3 shadow-sm">
+          <h4 class="fw-bold text-success"><%= category.name %></h4>
+          <p><%= category.description %></p>
+
+          <%= link_to "View Plants", category_path(category), class: "btn btn-success" %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>

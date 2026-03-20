@@ -1,0 +1,15 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  watering: MyText
+  sunlight: MyText
+  soil: MyString
+  temperature: MyString
+  plant: one
+
+two:
+  watering: MyText
+  sunlight: MyText
+  soil: MyString
+  temperature: MyString
+  plant: two

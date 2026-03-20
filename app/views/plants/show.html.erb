@@ -1,0 +1,31 @@
+<div class="container mt-4">
+  <h1><%= @plant.name %></h1>
+
+  <img src="<%= @plant.image_url %>" width="300" class="mb-3">
+
+  <p><strong>Scientific Name:</strong> <%= @plant.scientific_name %></p>
+
+  <p>
+    <strong>Category:</strong>
+    <%= link_to @plant.category.name, category_path(@plant.category), class: "btn btn-outline-success btn-sm" %>
+  </p>
+
+  <p><strong>Sunlight:</strong> <%= @plant.sunlight %></p>
+  <p><strong>Water:</strong> <%= @plant.water %></p>
+
+  <!-- CARE GUIDE -->
+  <% if @plant.care_guide %>
+    <%= link_to "🌿 View Care Guide", care_guide_path(@plant.care_guide), class: "btn btn-success" %>
+  <% end %>
+
+  <!-- TAGS -->
+  <h4 class="mt-3">Tags</h4>
+  <% @plant.tags.each do |tag| %>
+    <span class="badge bg-success"><%= tag.name %></span>
+  <% end %>
+
+  <!-- BACK -->
+  <div class="mt-3">
+    <%= link_to "← Back to Category", category_path(@plant.category), class: "btn btn-secondary" %>
+  </div>
+</div>

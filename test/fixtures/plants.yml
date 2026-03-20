@@ -1,0 +1,19 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  name: MyString
+  scientific_name: MyString
+  image_url: MyString
+  description: MyText
+  sunlight: MyString
+  water: MyString
+  category: one
+
+two:
+  name: MyString
+  scientific_name: MyString
+  image_url: MyString
+  description: MyText
+  sunlight: MyString
+  water: MyString
+  category: two

@@ -1,0 +1,14 @@
+<div class="container mt-4">
+  <h1>🌿 Care Guide</h1>
+
+  <div class="card p-4 shadow">
+    <h3>Plant: <%= @care_guide.plant.name %></h3>
+
+    <p><strong>💧 Watering:</strong> <%= @care_guide.watering %></p>
+    <p><strong>☀️ Sunlight:</strong> <%= @care_guide.sunlight %></p>
+    <p><strong>🌱 Soil:</strong> <%= @care_guide.soil %></p>
+    <p><strong>🌡 Temperature:</strong> <%= @care_guide.temperature %></p>
+
+    <%= link_to "← Back to Plant", plant_path(@care_guide.plant), class: "btn btn-secondary mt-3" %>
+  </div>
+</div>

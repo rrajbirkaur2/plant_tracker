@@ -1,0 +1,2 @@
+module CareGuidesHelper
+end

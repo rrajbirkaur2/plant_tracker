@@ -1,0 +1,28 @@
+<div class="container mt-4">
+  <h1>🌱 <%= @category.name %> Plants</h1>
+
+  <div class="row">
+    <% @plants.each do |plant| %>
+      <div class="col-md-4">
+        <div class="card mb-3 shadow-sm">
+          <img src="<%= plant.image_url %>" class="card-img-top" style="height:200px; object-fit:cover;">
+
+          <div class="card-body">
+            <h5 class="fw-bold"><%= plant.name %></h5>
+            <p><%= plant.scientific_name %></p>
+
+            <%= link_to "View Details", plant_path(plant), class: "btn btn-primary btn-sm" %>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+
+  <!-- PAGINATION -->
+  <%= paginate @plants %>
+
+  <!-- BACK -->
+  <div class="mt-3">
+    <%= link_to "← Back to Categories", categories_path, class: "btn btn-secondary" %>
+  </div>
+</div>

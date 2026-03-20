@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "Plant Tracker" %></title>
+
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body>
+
+    <!-- 🌱 NAVBAR (FIXED LIKE BOARD GAMES) -->
+    <nav class="navbar navbar-dark bg-dark navbar-expand-lg px-4">
+      <a class="navbar-brand text-white" href="/">🌱 Plant Tracker</a>
+
+      <div class="navbar-nav">
+        <%= link_to "Plants", plants_path, class: "nav-link text-white" %>
+        <%= link_to "Categories", categories_path, class: "nav-link text-white" %>
+        <%= link_to "Care Guides", care_guides_path, class: "nav-link text-white" %>
+      </div>
+
+      <!-- 🔍 SEARCH BAR (RIGHT SIDE LIKE BOARD GAMES) -->
+      <form method="get" action="/plants" class="d-flex ms-auto">
+        <input type="text" name="search" class="form-control me-2" placeholder="Plant Search" value="<%= params[:search] %>">
+
+        <select name="category_id" class="form-select me-2">
+          <option value="">All</option>
+          <% Category.all.each do |c| %>
+            <option value="<%= c.id %>" <%= "selected" if params[:category_id].to_i == c.id %>>
+              <%= c.name %>
+            </option>
+          <% end %>
+        </select>
+
+        <button class="btn btn-success">Search</button>
+      </form>
+    </nav>
+
+    <!-- 📦 PAGE CONTENT -->
+    <div class="container mt-4">
+      <%= yield %>
+    </div>
+
+  </body>
+</html>

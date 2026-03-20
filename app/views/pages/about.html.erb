@@ -1,0 +1,43 @@
+<h1>🌱 Plant & Gardening Tracker Project</h1>
+
+<h2>Describe Datasets</h2>
+
+<p>
+This project uses plant-related data collected from public plant APIs and manually generated sample data using Faker for testing and development purposes.
+The dataset focuses on storing and organizing information about different types of plants, their categories, care requirements, and descriptive tags.
+</p>
+
+<p>
+The data is structured into multiple related tables to ensure proper normalization, reduce redundancy, and allow efficient querying.
+The main dataset revolves around plants, with additional datasets providing supporting information such as categories, care guides, and tags.
+</p>
+
+<h3>Data Sources</h3>
+<ul>
+  <li>Faker-generated data (random plant info)</li>
+    <li>Manual plant data (real plants like Rose, Tulip)</li>
+    <li>CSV file data (imported plants)</li>
+</ul>
+
+<h3>🗄 Database Structure</h3>
+  <ul>
+    <li>Plants (name, scientific name, image, description, sunlight, water)</li>
+    <li>Categories (Indoor, Outdoor, Succulent)</li>
+    <li>Care Guides (watering, sunlight, soil, temperature)</li>
+    <li>Tags (Easy Care, Air Purifying, Pet Friendly)</li>
+  </ul>
+
+<h3>Data Integration & Relationships</h3>
+<ul>
+  <li>Each plant belongs to one category (One-to-Many)</li>
+  <li>Each plant has one care guide (One-to-One)</li>
+  <li>Plants and tags have a many-to-many relationship</li>
+</ul>
+<h3>📌 Project Purpose</h3>
+  <p>
+    This application helps users explore different plants, view their care guides,
+    and filter plants by category. It demonstrates database relationships and
+    data integration using Ruby on Rails.
+  </p>
+<hr>
+
